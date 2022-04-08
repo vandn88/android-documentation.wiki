@@ -1,6 +1,6 @@
 ### Why to use DI
 - Classes often require references to other classes. With DI you take the dependencies of a class and provide them rather than having the class instance obtain them itself.
-- Dependency injection is a good technique for creating scalable and testable Android apps. Use containers as a way to share instances of classes in different parts of your app and as a centralized place to create instances of classes using factories.
+- DI is a good technique for creating scalable and testable Android apps. Use containers as a way to share instances of classes in different parts of your app and as a centralized place to create instances of classes using factories.
 
 ### Ways to do DI
 - Constructor Injection: pass the dependencies of a class to its constructor. Classes such as activities and fragments are instantiated by the system, so constructor injection is not possible ==> use Field Injection
