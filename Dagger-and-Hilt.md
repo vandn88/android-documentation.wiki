@@ -126,6 +126,7 @@ class UserManager @Inject constructor(private val storage: Storage) {
 ### Best Practise
 - An `Activity` injects Dagger in the `onCreate` method before calling super.
 - A `Fragment` injects Dagger in the `onAttach` method after calling super.
+- We want the same instance viewmodel to be injected for the Activity and Fragments. But we wouldn't want an instance of viewmodel to be in memory all the time after the flow has finished.==> scope viewmodel to activity
 
 ### Disadvantages
 - Dagger-injected fields cannot be private. They need to have at least package-private visibility.
