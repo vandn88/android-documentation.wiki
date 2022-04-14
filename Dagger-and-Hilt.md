@@ -106,3 +106,26 @@ interface AppComponent {
 What does our `AppComponent` graph look like now?
 
 ![image](https://user-images.githubusercontent.com/12396146/163238438-73c917c9-3a3c-4921-b899-82f322707612.png)
+
+- Dagger always provides a new instance of a type ==> How can we make Dagger to reuse the same instance every time
+
+### Using Scopes
+- Use Scopes to have a unique instance of a type in a Component.
+
+```kotlin
+@Singleton
+@Component(modules = [StorageModule::class])
+interface AppComponent { ... }
+```
+```kotlin
+@Singleton
+class UserManager @Inject constructor(private val storage: Storage) {
+    ...
+}
+```
+### Best Practise
+- An `Activity` injects Dagger in the `onCreate` method before calling super.
+- A `Fragment` injects Dagger in the `onAttach` method after calling super.
+
+### Disadvantages
+- Dagger-injected fields cannot be private. They need to have at least package-private visibility.
