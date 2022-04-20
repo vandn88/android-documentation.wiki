@@ -9,7 +9,7 @@
 * [Module](#module-annotations)  
 ** [Binds](#binds-annotations)  
 ** [BindsInstance](#bindsInstance-annotations)  
-* [Singleton](#using-scope)  
+* [Singleton](#using-scopes)  
 
 ## Dagger
 * If the application gets larger, taking all the dependencies and connecting them correctly can require a large amount of boilerplate code(e.g. with Factories). Doing this wrong can lead to subtle bugs and memory leaks in your app. ==> need a DI library
