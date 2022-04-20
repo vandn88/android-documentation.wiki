@@ -5,10 +5,9 @@
 [CodeLabs](#codelabs)
 * [Inject](#inject-annotation)
 * [Component](#component-annotation)  
-* [Component](#component-annotation)  
 * [Module](#module-annotations)  
-** [Binds](#binds-annotations)  
-** [BindsInstance](#bindsInstance-annotations)  
+** [Binds](#binds-annotation)  
+** [BindsInstance](#bindsinstance-annotation)  
 * [Singleton](#using-scopes)  
 
 ## Dagger
