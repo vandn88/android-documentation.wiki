@@ -8,7 +8,9 @@
 * [Module](#module-annotations)  
 ** [Binds](#binds-annotation)  
 ** [BindsInstance](#bindsinstance-annotation)  
-* [Singleton](#using-scopes)  
+* [Singleton](#using-scopes) 
+* [SubComponents](#subComponents)
+** [Scoping Subcomponents](#scoping-subcomponents)
 
 ## Dagger
 * If the application gets larger, taking all the dependencies and connecting them correctly can require a large amount of boilerplate code(e.g. with Factories). Doing this wrong can lead to subtle bugs and memory leaks in your app. ==> need a DI library
@@ -135,10 +137,104 @@ class UserManager @Inject constructor(private val storage: Storage) {
     ...
 }
 ```
+
+### SubComponents
+Subcomponents are components that inherit and extend the object graph of a parent component. Thus, all objects provided in the parent component will be provided in the subcomponent too. In this way, an object from a subcomponent can depend on an object provided by the parent component. 
+- For example: We want different instances of RegistrationViewModel for different registration flows. If the user registers and unregisters, we don't want the data from the previous registration to be present. This Component needs to contain registration specific information:
+* Add the `inject` methods from `AppComponent` that are specific to `Registration`, i.e. `RegistrationActivity`, `EnterDetailsFragment`, and `TermsAndConditionsFragment`.
+* Create a `subcomponent Factory` that we can use to create instances of this subcomponent.
+```kotlin
+// Definition of a Dagger subcomponent
+@Subcomponent
+interface RegistrationComponent {
+// Factory to create instances of RegistrationComponent
+    @Subcomponent.Factory
+    interface Factory {
+        fun create(): RegistrationComponent
+    }
+
+    // Classes that can be injected by this Component
+    fun inject(activity: RegistrationActivity)
+    fun inject(fragment: EnterDetailsFragment)
+    fun inject(fragment: TermsAndConditionsFragment)
+}
+```
+In `AppComponent`, we have to remove the methods that can inject registration view classes because these won't be used anymore, those classes will use the `RegistrationComponent`.
+```kotlin
+@Singleton
+@Component(modules = [StorageModule::class])
+interface AppComponent {
+
+    @Component.Factory
+    interface Factory {
+        fun create(@BindsInstance context: Context): AppComponent
+    }
+
+    // Expose RegistrationComponent factory from the graph
+    fun registrationComponent(): RegistrationComponent.Factory
+
+    fun inject(activity: MainActivity)
+}
+```
+Now, we have to make `AppComponent` know that `RegistrationComponent` is its `subcomponent` so that it can generate code for that. We need to create a Dagger **module** to do this.
+```kotlin
+// This module tells AppComponent which are its subcomponents
+@Module(subcomponents = [RegistrationComponent::class])
+class AppSubcomponents
+```
+```kotlin
+@Singleton
+@Component(modules = [StorageModule::class, AppSubcomponents::class])
+interface AppComponent { ... }
+```
+![image](https://user-images.githubusercontent.com/12396146/164160510-2d688102-a970-4f6f-a664-56835ebc4882.png)
+
+#### Scoping Subcomponents
+We created a subcomponent because we needed to share the same instance of `RegistrationViewModel` between the `Activity` and `Fragments`. As we did before, if we annotate the Component and classes with the **same scope annotation**, that'll make that typehave a unique instance in the Component.
+
+In this case, we could call this scope @RegistrationScope but this is not a good practice. The scope annotation's name should not be explicit to the purpose it fulfills ==> `ActivityScope`
+```kotlin
+@Scope
+@MustBeDocumented
+@Retention(value = AnnotationRetention.RUNTIME)
+annotation class ActivityScope
+```
+```kotlin
+// Scopes this ViewModel to components that use @ActivityScope
+@ActivityScope
+class RegistrationViewModel @Inject constructor(val userManager: UserManager) {
+    ...
+}
+```
+```kotlin
+// Classes annotated with @ActivityScope will have a unique instance in this Component
+@ActivityScope
+@Subcomponent
+interface RegistrationComponent { ... }
+```
+
+#### Subcomponents lifecycle
+- `AppComponent` is attached to the lifecycle of the Application because we want to use the same instance of the graph as long as the application is in memory.
+- What's the lifecycle of `RegistrationComponent?` One of the reasons why we needed it is because we wanted to share the same instance of the `RegistrationViewModel` between the registration `Activity` and `Fragments`. But we also want a new instance of `RegistrationViewModel` whenever there's a new registration flow. ==> `RegistrationActivity` is the right lifetime for `RegistrationComponent`. For every new Activity, we'll create a new RegistrationComponent and Fragments that can use that instance of RegistrationComponent.
+![image](https://user-images.githubusercontent.com/12396146/164176381-c0be2f5e-596d-4f24-aa64-b63a734997ed.png)
+
 ### Best Practise
 - An `Activity` injects Dagger in the `onCreate` method before calling super.
 - A `Fragment` injects Dagger in the `onAttach` method after calling super.
-- We want the same instance viewmodel to be injected for the Activity and Fragments. But we wouldn't want an instance of viewmodel to be in memory all the time after the flow has finished.==> scope viewmodel to activity
+
+- We want the same instance viewmodel to be injected for the Activity and Fragments (Fragments to reuse the same ViewModel coming from the Activity). But we wouldn't want an instance of viewmodel to be in memory all the time after the flow has finished (but if the Activity changes, we want a different instance). ==> scope viewmodel to activity ==> use [Dagger subcomponents](#subComponents)
+- Dagger always provides a new instance of a type when injecting dependencies by default. How can we make Dagger to reuse the same instance every time? With Scoping (Singelton)
+- There are two different ways to interact with the Dagger graph:
+```kotlin
+Declaring a function that returns Unit and takes a class as a parameter allows field injection in that class (e.g. fun inject(activity: MainActivity)).
+Declaring a function that returns a type allows retrieving types from the graph (e.g. fun registrationComponent(): RegistrationComponent.Factory).
+```
+- Scoping rules:
+When a type is marked with a scope annotation, it can only be used by Components that are annotated with the same scope.
+When a Component is marked with a scope annotation, it can only provide types with that annotation or types that have no annotation.
+A subcomponent cannot use a scope annotation used by one of its parent Components.
+Components also involve subcomponents in this context.
 
 ### Disadvantages
 - Dagger-injected fields cannot be private. They need to have at least package-private visibility.
+
