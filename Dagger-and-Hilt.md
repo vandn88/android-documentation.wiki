@@ -1,3 +1,9 @@
+##### Table of Contents  
+[Dagger](#dagger)  
+[Hilt](#hilt)  
+[CodeLabs](#codelabs)
+* [Inject](#inject-annotation)  
+
 ## Dagger
 * If the application gets larger, taking all the dependencies and connecting them correctly can require a large amount of boilerplate code(e.g. with Factories). Doing this wrong can lead to subtle bugs and memory leaks in your app. ==> need a DI library
 * Dagger **is a popular dependency injection library** for Java, Kotlin, and Android that is maintained by Google
