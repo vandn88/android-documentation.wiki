@@ -6,11 +6,11 @@
 * [Inject](#inject-annotation)
 * [Component](#component-annotation)  
 * [Module](#module-annotations)  
-** [Binds](#binds-annotation)  
-** [BindsInstance](#bindsinstance-annotation)  
+* * [Binds](#binds-annotation)  
+* * [BindsInstance](#bindsinstance-annotation)  
 * [Singleton](#using-scopes) 
 * [SubComponents](#subComponents)
-** [Scoping Subcomponents](#scoping-subcomponents)
+* * [Scoping Subcomponents](#scoping-subcomponents)  
 
 ## Dagger
 * If the application gets larger, taking all the dependencies and connecting them correctly can require a large amount of boilerplate code(e.g. with Factories). Doing this wrong can lead to subtle bugs and memory leaks in your app. ==> need a DI library
