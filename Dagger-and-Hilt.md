@@ -11,6 +11,7 @@
 * [Singleton](#using-scopes) 
 * [SubComponents](#subComponents)
 * * [Scoping Subcomponents](#scoping-subcomponents)  
+* [Provides annotation](#provides-annotation)
 
 ## Dagger
 * If the application gets larger, taking all the dependencies and connecting them correctly can require a large amount of boilerplate code(e.g. with Factories). Doing this wrong can lead to subtle bugs and memory leaks in your app. ==> need a DI library
@@ -218,6 +219,25 @@ interface RegistrationComponent { ... }
 - What's the lifecycle of `RegistrationComponent?` One of the reasons why we needed it is because we wanted to share the same instance of the `RegistrationViewModel` between the registration `Activity` and `Fragments`. But we also want a new instance of `RegistrationViewModel` whenever there's a new registration flow. ==> `RegistrationActivity` is the right lifetime for `RegistrationComponent`. For every new Activity, we'll create a new RegistrationComponent and Fragments that can use that instance of RegistrationComponent.
 ![image](https://user-images.githubusercontent.com/12396146/164176381-c0be2f5e-596d-4f24-aa64-b63a734997ed.png)
 
+### Provides annotation 
+Provides annotation in Dagger modules to tell Dagger how to provide:
+- Implementations of an interface (although @Binds is recommended because it generates less code and therefore it's more efficient).
+- Classes that your project doesn't own (e.g. instances of Retrofit).
+```kotlin
+@Module
+class StorageModule {
+
+    // @Provides tell Dagger how to create instances of the type that this function 
+    // returns (i.e. Storage).
+    // Function parameters are the dependencies of this type (i.e. Context).
+    @Provides
+    fun provideStorage(context: Context): Storage {
+        // Whenever Dagger needs to provide an instance of type Storage,
+        // this code (the one inside the @Provides method) will be run.
+        return SharedPreferencesStorage(context)
+    }
+}
+```
 ### Best Practise
 - An `Activity` injects Dagger in the `onCreate` method before calling super.
 - A `Fragment` injects Dagger in the `onAttach` method after calling super.
