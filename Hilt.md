@@ -1,8 +1,18 @@
+* [Introduce](#introduce)
+* [HiltAndroidApp](#hiltandroidapp)
+* [AndroidEntryPoint](#androidentrypoint)
+* [Singleton](#singleton)
+* [Module](#module)
+* [Provides](#provides)
+* [Qualifier](#qualifier)
+* [Notes](#notes)
+* [CheatSheet](#hilt-and-dagger-cheatsheet)
+### Introduce
 - Hilt is a dependency injection library for Android that reduces the boilerplate of doing manual dependency injection in your project.
 - Hilt provides a standard way to use DI in your application by providing containers for every Android class in your project and managing their lifecycles automatically.
 - Hilt is built on top of the popular DI library Dagger to benefit from the compile-time correctness, runtime performance, scalability, and Android Studio support that Dagger provides
 
-### The goals of Hilt are:
+#### The goals of Hilt are:
 Because the Android OS instantiates many of its own framework classes, using Dagger in an Android app requires you to write a substantial amount of boilerplate. Hilt **reduces the boilerplate code** that is **involved in using Dagger** in an Android application.
 ### How Hilt works
 Hilt automatically generates and provides the following:
@@ -11,11 +21,11 @@ Hilt automatically generates and provides the following:
 - Predefined bindings to represent Android classes such as `Application` or `Activity`.
 - Predefined qualifiers to represent `@ApplicationContext` and `@ActivityContext`
 
-### Component lifetimes
+#### Component lifetimes
 Hilt automatically creates and destroys instances of generated component classes following the lifecycle of the corresponding Android classes.
 ![image](https://user-images.githubusercontent.com/12396146/164880197-6d80f539-9b3f-413f-b1c0-17589fe857fc.png)
 
-### Component scopes
+#### Component scopes
 ![image](https://user-images.githubusercontent.com/12396146/164881434-5466b9e5-d535-43d2-9a0c-11f0153ec4e1.png)
 
 ### HiltAndroidApp
