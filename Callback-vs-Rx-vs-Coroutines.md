@@ -72,3 +72,28 @@ class LoginRepository(...) {
 * `launch` creates a new coroutine to make the network request on the main thread, and the coroutine begins execution.
 * Within the coroutine, the call to `loginRepository.makeLoginRequest()` now suspends further execution of the coroutine until the `withContext` block in `makeLoginRequest()` finishes running.
 * Once the `withContext` block finishes, the coroutine in `login()` resumes execution on the main thread with the result of the network request.
+
+### Dispatchers
+- **Dispatchers.Main** - to run a coroutine on the main Android thread. This should be used only for interacting with the UI and performing quick work. Examples include calling `suspend` functions, running Android UI framework operations, and updating `LiveData` objects
+- **Dispatchers.IO ** - to perform disk or network I/O outside of the main thread. Examples include using the Room component, reading from or writing to files, and running any network operations.
+- **Dispatchers.Default** - This dispatcher is optimized to perform CPU-intensive work outside of the main thread. Example use cases include sorting a list and parsing JSON.
+
+### Start a coroutine
+You can start coroutines in one of two ways:
+- `launch` starts a new coroutine and doesn't return the result to the caller. Any work that is considered "fire and forget" can be started using launch.
+- `async` starts a new coroutine and allows you to return a result with a suspend function called await.
+
+### Job
+A Job is a handle to a coroutine. Each coroutine that you create with launch or async returns a Job instance that uniquely identifies the coroutine and manages its lifecycle
+```kotlin
+ val job = scope.launch {
+            // New coroutine
+        }
+```
+### Best practise
+- A good practice is to use `withContext()` to make sure every function is `main-safe`, which means that you can call the function from the main thread. This way, the caller never needs to think about which thread should be used to execute the function.
+https://developer.android.com/kotlin/coroutines/coroutines-best-practices
+
+### Important
+-  Using suspend doesn't tell Kotlin to run a function on a background thread. It's normal for suspend functions to operate on the main thread. It's also common to launch coroutines on the main thread. You should always use withContext() inside a suspend function when you need main-safety, such as when reading from or writing to disk, performing network operations, or running CPU-intensive operations.
+- Using a dispatcher that uses a thread pool like `Dispatchers.IO` or `Dispatchers.Default` does not guarantee that the block executes on the same thread from top to bottom. In some situations, Kotlin coroutines might move execution to another thread after a `suspend-and-resume`. This means thread-local variables might not point to the same value for the entire `withContext()` block.
