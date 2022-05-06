@@ -4,3 +4,5 @@ App-specific storage: Store files that are meant for your app's use only, either
 Shared storage: Store files that your app intends to share with other apps, including media, documents, and other files.
 Preferences: Store private, primitive data in key-value pairs.
 Databases: Store structured data in a private database using the Room persistence library.
+
+https://developer.android.com/training/data-storage
