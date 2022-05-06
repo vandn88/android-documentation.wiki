@@ -53,6 +53,20 @@ class FormatDateUseCase(userRepository: UserRepository) {
     }
 }
 ```
-
+## Data Layer
+![image](https://user-images.githubusercontent.com/12396146/167062566-7c29c0f8-2db0-498c-905b-fafa861547ad.png)
+Repository classes are responsible for the following tasks:
+- Exposing data to the rest of the app.
+- Centralizing changes to the data.
+- Resolving conflicts between multiple data sources.
+- Abstracting sources of data from the rest of the app.
+- Containing business logic.
+### Naming conventions in this guide
+`type of data + Repository.`
+For example: `NewsRemoteDataSource` or `NewsLocalDataSource`
+### Common tasks
+- Make a network request
+- Create the data source
+- Create the repository
 - The data layer that contains the business logic of your app and exposes application data.
 - The domain layer to simplify and reuse the interactions between the UI and data layers.
