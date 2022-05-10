@@ -23,6 +23,8 @@ Rx theo pattern Observer. Gồm 2 tp chính là Observable và Subscriber.
 - `defer`: ==> Trong trường hợp, chúng ta sẽ muốn data của mình là mới nhất ở thời điểm request, lưu giá trị của item khi đc subscribe chứ ko phải khi khởi tạo
 - `interval()` sẽ phát ra 1 item thuộc kiểu Long sau mỗi khoảng delay.
 
+Tuy nhiên, Kotlin đã cung cấp một sự lựa chọn riêng đó là Coroutines, đơn giản hơn Rx. 1 function chỉ với từ khoá suspend là sẽ dc đánh dấu là phương thức chạy đồng bộ. ko gây block main thread.
+
 ### Coroutines
 - Code written sequentially is typically easier to read
 - Can use language features such as exceptions.
