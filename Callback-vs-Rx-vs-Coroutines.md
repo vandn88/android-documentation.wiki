@@ -12,6 +12,17 @@
 - Makes asynchronous programming clean and readable (nest callbacks).
 - The error handling concept of streams adds extra safety to applications.
 
+Nôm na Rx dc dùng thay thế cho Thread và AsyncTask trong Android. Dùng trong việc xử lý đa luồng
+Rx theo pattern Observer. Gồm 2 tp chính là Observable và Subscriber.
+- Observable phát ra item.
+- Subsriber sẽ sử dụng những item đó.
+- Một Observable có thể tạo ra 0 hoặc nhiều item
+- Với mỗi Subscriber mà nó có, Observable sẽ gọi đến onNext() tương ứng với số item mà nó có, sau đó sẽ gọi đến onCompleted() hoặc onError() dựa vào kết quả của việc kết thúc
+1 số hàm căn bản
+- `Observable.from()`, `just`. ==> `from` phát ra từng item trong list, list 3 item thì sẽ gọi đến onNext 3 lần. `just` thì truyền gì ra đó.
+- `defer`: ==> Trong trường hợp, chúng ta sẽ muốn data của mình là mới nhất ở thời điểm request, lưu giá trị của item khi đc subscribe chứ ko phải khi khởi tạo
+- `interval()` sẽ phát ra 1 item thuộc kiểu Long sau mỗi khoảng delay.
+
 ### Coroutines
 - Code written sequentially is typically easier to read
 - Can use language features such as exceptions.
