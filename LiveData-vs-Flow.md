@@ -12,3 +12,5 @@ It is a `LiveData` that will only send an update once
 
 ### MutableLiveData
 So when you **don't want your data to be modified** use **LiveData** If you **want to modify** your data later use **MutableLiveData**
+
+###  Flow is clearly a winner and should be considered for lower layers without any doubt to make you layers reactive.
