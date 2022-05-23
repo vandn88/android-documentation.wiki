@@ -23,6 +23,11 @@ ViewModel objects are scoped to the Lifecycle passed to the ViewModelProvider wh
 
 ![image](https://user-images.githubusercontent.com/12396146/169743451-0d7eb3b7-f359-45c5-9a7e-42201429053d.png)
 
+### SavedStateHandle
+- Instead of saving state to a Bundle in the Activity, you now have a [SavedStateHandle](https://developer.android.com/reference/androidx/lifecycle/SavedStateHandle.html) in the ViewModel. Now the ViewModel can really handle all of its own data. It no longer needs to send and receive state to and from the Activity.
+- The [SavedStateHandle](https://developer.android.com/reference/androidx/lifecycle/SavedStateHandle.html) is very similar to the bundle — it’s a key-value map that survives memory-constraint-related process death. For the same reasons given above, you should only store a small amount of data in the SavedStateHandle. Basically, the SavedStateHandle replaces the Bundle.
+- The SavedStateHandle has the additional ability to return [LiveData](https://developer.android.com/reference/androidx/lifecycle/SavedStateHandle.html#getLiveData(java.lang.String)).
+
 ### Best practise
 - If the ViewModel needs the **Application context**, for example to find a system service, it can extend the **AndroidViewModel** class and have a constructor that receives the Application in the constructor, since Application class extends Context.
 - These fragments **can share a ViewModel** using their activity scope to handle this communication.
